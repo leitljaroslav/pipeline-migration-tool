@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi10/python-312-minimal:10.2-1794184629@sha256:b2ef6a758138574ee49e93ad9684da60fa88ef843541e31981099e607f7d1db1 AS base
+FROM registry.access.redhat.com/ubi10/python-312-minimal:10.3-1797985372@sha256:137747497384b73e69bb9789d4ec0708d4119bd63cd730b0527758c6d57f42d4 AS base
 USER root
 COPY requirements.txt requirements-build.txt ./
 RUN python3.12 -m venv /venv && \
@@ -7,7 +7,7 @@ RUN python3.12 -m venv /venv && \
 COPY . .
 RUN /venv/bin/pip install --no-cache-dir .
 
-FROM registry.access.redhat.com/ubi10/python-312-minimal:10.2-1794184629@sha256:b2ef6a758138574ee49e93ad9684da60fa88ef843541e31981099e607f7d1db1
+FROM registry.access.redhat.com/ubi10/python-312-minimal:10.3-1797985372@sha256:137747497384b73e69bb9789d4ec0708d4119bd63cd730b0527758c6d57f42d4
 LABEL maintainer="Red Hat"
 LABEL io.k8s.display-name="pipeline-migration-tool"
 LABEL io.openshift.tags="konflux, pipeline-migration-tool, cli"
